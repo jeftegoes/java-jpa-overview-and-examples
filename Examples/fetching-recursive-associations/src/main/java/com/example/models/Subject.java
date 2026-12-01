@@ -1,14 +1,11 @@
 package com.example.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "subject")
@@ -27,13 +24,12 @@ public class Subject {
     @Column(name = "hours")
     private int hours;
 
+    @Column(name = "student_id")
+    @JsonIgnore
+    private int studentId;
+
     @ManyToOne
-    @JoinColumn(name = "teacher_id", referencedColumnName = "id", foreignKey = @ForeignKey(name = "fk_subject_teacher_teacher_id"), insertable = false, updatable = false)
-    private Teacher teacher;
-
-    @Column(name = "teacher_id")
-    private int teacherId;
-
-    @OneToMany(mappedBy = "subject", fetch = FetchType.EAGER)
-    private List<SubjectStudent> subjectStudents = new ArrayList<>();
+    @JoinColumn(name = "student_id", referencedColumnName = "id", insertable = false, updatable = false)
+    @JsonBackReference
+    private Student student;
 }

@@ -11,30 +11,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "teacher")
+@Table(name = "student")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Teacher {
+public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Integer id;
 
-    @Column(name = "first_name")
-    private String firstName;
+    @Column(name = "name")
+    private String name;
 
-    @Column(name = "last_name")
-    private String lastName;
-
-    @Column(name = "email")
-    private String email;
-
-    @OneToOne(cascade = CascadeType.PERSIST)
-    @JoinColumn(name = "teacher_detail_id", referencedColumnName = "id", foreignKey = @ForeignKey(name = "fk_teacher_teacher_detail_teacher_detail_id"))
-    private TeacherDetail teacherDetail;
-
-    @JsonBackReference
-    @OneToMany(mappedBy = "teacher")
+    @OneToMany(mappedBy = "student")
+    @JsonManagedReference
     private List<Subject> subjects = new ArrayList<>();
 }

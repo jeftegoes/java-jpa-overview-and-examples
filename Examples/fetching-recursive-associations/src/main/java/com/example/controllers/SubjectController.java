@@ -38,7 +38,7 @@ public class SubjectController {
     public void update(@PathVariable int id, @RequestBody Subject subject) {
         Subject subjectInDb = subjectRepository.findById(id).orElseThrow(() -> new RuntimeException("Subject not found"));
 
-        subjectInDb.setTeacherId(subject.getTeacherId());
+        subjectInDb.setStudentId(subject.getStudentId());
         subjectInDb.setName(subject.getName());
         subjectInDb.setHours(subject.getHours());
 

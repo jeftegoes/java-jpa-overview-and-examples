@@ -23,18 +23,18 @@ public class StudentController {
     public List<StudentResponse> getAll() {
         List<Student> students = studentRepository.findAll();
 
-        List<StudentResponse> studentResponse = students.stream()
-                .map(studentMapper::toStudentResponse)
-                .toList();
-        
-        return studentResponse;
+        List<StudentResponse> studentResponses = students.stream().map(studentMapper::toStudentResponse).toList();
+
+        return studentResponses;
     }
 
     @GetMapping("/{id}")
-    public Student getById(@PathVariable int id) {
+    public StudentResponse getById(@PathVariable int id) {
         Student student = studentRepository.findById(id).orElseThrow(() -> new RuntimeException("Student not found"));
 
-        return student;
+        StudentResponse studentResponse = studentMapper.toStudentResponse(student);
+
+        return studentResponse;
     }
 
     @PostMapping("/")
