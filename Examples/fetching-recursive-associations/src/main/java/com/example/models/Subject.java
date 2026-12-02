@@ -26,7 +26,7 @@ public class Subject {
 
     @Column(name = "student_id")
     @JsonIgnore
-    private int studentId;
+    private Integer studentId;
 
     @ManyToOne
     @JoinColumn(name = "student_id", referencedColumnName = "id", insertable = false, updatable = false)
